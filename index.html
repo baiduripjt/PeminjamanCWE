@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peminjaman Ruang & Barang · Politeknik CWE</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/style.css"></head>
+<body data-root="">
+<header class="top" id="top"></header>
+<div class="hero"><div class="wrap">
+ <div><h1>Cek ruangan dan barang yang masih bisa dipinjam</h1>
+ <p>Semua orang bisa melihat ketersediaan tanpa login. Untuk mengajukan peminjaman, daftar dan masuk sebagai pemohon pada jam operasional.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">
+  <a class="btn or" href="register.html">Daftar</a>
+  <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="login.html">Masuk</a>
+  <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#tata-cara">Tata Cara</a>
+ </div></div>
+ <div class="clock"><div class="d" data-date></div><div class="t" data-clock></div><div data-pill></div>
+ <div class="rule">Pengajuan dibuka setiap hari pukul 08:00–17:00 WIB</div></div>
+</div></div>
+<main class="wrap">
+ <div class="stats">
+  <div class="stat hl"><b id="sFree">0</b><span>Ruangan tersedia</span></div>
+  <div class="stat"><b id="sBusy">0</b><span>Ruangan dipinjam</span></div>
+  <div class="stat hl"><b id="sEq">0</b><span>Barang tersedia</span></div>
+  <div class="stat"><b id="sEqBusy">0</b><span>Barang dipinjam</span></div>
+ </div>
+ <section class="blk"><div class="card">
+  <div class="bar"><div><label for="fDate">Tanggal</label><input type="date" id="fDate"></div>
+   <div><label for="fGed">Gedung</label><select id="fGed"><option value="">Semua</option><option>Gedung 1</option><option>Gedung 2</option><option>Prasarana</option></select></div>
+   <div><label for="fSt">Status</label><select id="fSt"><option value="">Semua</option><option value="free">Tersedia</option><option value="busy">Dipinjam</option></select></div>
+   <div class="grow"><label for="fQ">Cari ruangan</label><input id="fQ" placeholder="mis. Kelas 4.1, Lab Komputer"></div></div>
+  <div class="chips"><button type="button" class="chip" data-c="now" aria-pressed="false">Kosong sekarang</button><button type="button" class="chip" data-c="big" aria-pressed="false">Kapasitas 30+</button></div>
+  <div class="tl-legend"><span><i class="sw free"></i>Kosong</span><span><i class="sw used"></i>Dipinjam</span><span><i class="sw now"></i>Sekarang</span></div>
+  <h2>Ruangan</h2><div class="rooms" id="rooms"></div></div></section>
+ <section class="blk"><div class="card"><h2>Barang &amp; fasilitas</h2><div class="eq" id="eq"></div></div></section>
+
+ <!-- BAGIAN DARI cara.html DIGABUNG DI SINI -->
+ <section class="blk" id="tata-cara">
+  <div class="card">
+   <h2>Tata Cara &amp; Ketentuan Peminjaman</h2>
+   <ol style="line-height: 1.8; margin-top: 12px; padding-left: 20px;">
+    <li><b>Cek Ketersediaan:</b> Lihat status ruangan dan stok barang yang tersedia pada daftar di atas tanpa perlu login.</li>
+    <li><b>Daftar &amp; Masuk:</b> Buat akun melalui menu <a href="register.html">Daftar</a> sebagai Pemohon, lalu masuk melalui menu <a href="login.html">Masuk</a>.</li>
+    <li><b>Isi Formulir Pengajuan:</b> Pilih ruangan atau barang, tentukan tanggal serta jam kegiatan (jam operasional 08:00–17:00 WIB), lalu kirim pengajuan.</li>
+    <li><b>Verifikasi &amp; Persetujuan:</b> Pengajuan otomatis diteruskan ke Atasan / Bagian / Kaprodi terkait, dan setelah ACC langsung otomatis dikirim ke GA untuk persetujuan akhir.</li>
+    <li><b>Konfirmasi Lapangan:</b> Setelah berstatus ACC, tunjukkan bukti persetujuan ke bagian Satpam/OB untuk pencatatan buku besar dan pengambilan kunci/barang.</li>
+   </ol>
+  </div>
+ </section>
+</main>
+<footer>© Politeknik Kelapa Sawit Citra Widya Edukasi</footer>
+<script src="assets/js/data.js"></script><script src="assets/js/app.js"></script>
+<script>
+header('home');tickClock();
+const f={d:$('#fDate'),g:$('#fGed'),s:$('#fSt'),q:$('#fQ')};f.d.value=nowWIB().date;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mins=t=>{const[h,m]=t.split(':');return +h*60+ +m},S0=CONFIG.OPEN*60,SPAN=(CONFIG.CLOSE-CONFIG.OPEN)*60,pct=m=>Math.min(100,Math.max(0,(m-S0)/SPAN*100));
+const chip={now:false,big:false};
+function nowMin(){const n=nowWIB();return n.h*60+n.m}
+function placeNow(){const el=$('#rooms');if(!el)return;el.style.setProperty('--now',pct(nowMin())+'%')}
+function draw(){const date=f.d.value,ap=Store.approvedOn(date),today=date===nowWIB().date,nm=nowMin();let free=0,busy=0;
+ const hrs=Array.from({length:CONFIG.CLOSE-CONFIG.OPEN},(_,i)=>`<span>${String(CONFIG.OPEN+i).padStart(2,'0')}</span>`).join('');
+ const rows=ROOMS.map(r=>({r,b:ap.filter(x=>x.ruang.roomId===r.id).sort((x,y)=>x.ruang.mulai.localeCompare(y.ruang.mulai))}));
+ rows.forEach(({b})=>b.length?busy++:free++);
+ const list=rows.filter(({r,b})=>(!f.g.value||r.gedung===f.g.value)&&(!f.q.value||r.name.toLowerCase().includes(f.q.value.toLowerCase()))&&(!f.s.value||(f.s.value==='busy')===!!b.length)
+  &&(!chip.big||r.seats>=30)&&(!chip.now||(today&&isOnline()&&!b.some(x=>mins(x.ruang.mulai)<=nm&&nm<mins(x.ruang.selesai)))));
+ const groups=[...new Set(list.map(x=>x.r.gedung))];
+ $('#rooms').innerHTML=list.length?`<div class="tl" role="list">`+groups.map(g=>`<div class="tl-group"><h3>${g}</h3><div class="tl-row tl-head"><span></span><div class="tl-hours">${hrs}</div></div>`+
+  list.filter(x=>x.r.gedung===g).map(({r,b})=>{const cur=today&&b.find(x=>mins(x.ruang.mulai)<=nm&&nm<mins(x.ruang.selesai));
+   const meta=[r.seats?r.seats+' kursi':'',r.ac?r.ac+' AC':''].filter(Boolean).join(' · ');
+   const state=cur?`<span class="badge b-bad">Dipakai s/d ${cur.ruang.selesai}</span>`:`<span class="badge b-ok">${b.length?'Ada sesi lain':'Kosong'}</span>`;
+   return`<div class="tl-row" role="listitem"><div class="tl-name"><b>${esc(r.name)}</b><small>${meta||'&nbsp;'}</small>${state}</div>
+   <div class="tl-track">${b.map(x=>{const l=pct(mins(x.ruang.mulai)),w=pct(mins(x.ruang.selesai))-l;return`<div class="tl-bar" style="left:${l}%;width:${w}%" title="${esc(x.kegiatan.judul)} · ${x.ruang.mulai}–${x.ruang.selesai}"><span>${x.ruang.mulai}–${x.ruang.selesai}</span></div>`}).join('')}${today?'<i class="tl-now"></i>':''}</div></div>`}).join('')+`</div>`).join('')+`</div>`
+  :'<div class="empty">Tidak ada ruangan yang cocok dengan filter.</div>';
+ placeNow();
+
+ // Kartu Barang & fasilitas di bawah tetap menampilkan item utama dari EQUIPMENT
+ $('#eq').innerHTML=EQUIPMENT.map(e=>{const u=equipUsed(e.id,date),a=Math.max(e.total-u,0);
+  return`<div><b>${e.name}</b><br><span style="font-size:24px;font-weight:800">${a}</span> <small>tersedia dari ${e.total}</small><div class="meter"><i style="width:${a/e.total*100}%"></i></div><small>${u} dipinjam</small></div>`}).join('');
+
+ // Angka statistik atas menghitung gabungan EQUIPMENT + INVENTARIS_CWE & berkurang otomatis saat dipinjam
+ const poolAll=(typeof getAllEquipmentPool==='function')?getAllEquipmentPool():EQUIPMENT;
+ let ef=0,eb=0;
+ poolAll.forEach(e=>{
+  const u=(typeof equipUsed==='function')?equipUsed(e.id,date):0;
+  const usedCount=Math.min(Number(e.total||0),Math.max(0,u));
+  const availCount=Math.max(Number(e.total||0)-usedCount,0);
+  ef+=availCount;
+  eb+=usedCount;
+ });
+
+ countUp($('#sFree'),free);countUp($('#sBusy'),busy);countUp($('#sEq'),ef);countUp($('#sEqBusy'),eb)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,shown=new WeakMap();
+function countUp(el,to){const from=shown.has(el)?shown.get(el):0;shown.set(el,to);if(calm||from===to){el.textContent=to;return}
+ const t0=performance.now(),D=700;(function st(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(st)})(t0)}
+$$('.chip').forEach(c=>c.onclick=()=>{chip[c.dataset.c]=!chip[c.dataset.c];c.classList.toggle('on',chip[c.dataset.c]);c.setAttribute('aria-pressed',chip[c.dataset.c]);draw()});
+document.addEventListener('tick',placeNow);
+window.addEventListener('storage',draw);
+Object.values(f).forEach(e=>e.addEventListener('input',draw));draw();
+</script></body></html>

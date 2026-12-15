@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daftar Pemohon · Peminjaman Politeknik CWE</title><link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/style.css"></head>
+<body data-root=""><div class="auth">
+ <div class="side"><img src="assets/img/logo.png" alt="Logo Politeknik CWE"><h1>Daftar akun pemohon</h1><p style="opacity:.8;max-width:340px">Akun pemohon wajib dibuat sebelum mengajukan peminjaman ruang atau barang.</p><div data-pill></div></div>
+ <div class="form"><form class="box" id="f" style="max-width:460px">
+  <h2>Buat akun</h2>
+  <div class="grid g2">
+   <div style="grid-column:1/-1"><label for="nama">Nama lengkap</label><input id="nama" required></div>
+   <div><label for="nid">NIDN / NIP / NIM</label><input id="nid" required></div>
+   <div><label for="hp">No. HP / WA</label><input id="hp" type="tel" required></div>
+   <div><label for="unit">Unit / Prodi / Bagian</label>
+    <select id="unit" required>
+      <option value="">-- Pilih Unit / Prodi / Bagian --</option>
+      <option value="D4 - Teknologi Rekayasa Perangkat Lunak">D4 - Teknologi Rekayasa Perangkat Lunak </option>
+      <option value="D3 - Budidaya Perkebunan Kelapa Sawit">D3 - Budidaya Perkebunan Kelapa Sawit</option>
+      <option value="D3 - Manajemen Logistik">D3 - Manajemen Logistik</option>
+      <option value="D3 - Pengolahan Hasil Perkebunan Kelapa Sawit">D3 - Pengolahan Hasil Perkebunan Kelapa Sawit</option>
+      <option value="D4 - Teknologi Produksi Tanaman Perkebunan">D4 - Teknologi Produksi Tanaman Perkebunan</option>
+      <option value="Jurusan">Jurusan</option>
+      <option value="Pimpinan - Direktur">Direktur</option>
+      <option value="Pimpinan - Wakil Direktur I">Wakil Direktur I</option>
+      <option value="Pimpinan - Wakil Direktur II">Wakil Direktur II</option>
+      <option value="Pimpinan - Wakil Direktur III">Wakil Direktur III</option>
+      <option value="Pimpinan - Wakil Direktur IV">Wakil Direktur IV</option>
+      <option value="PPM">Pusat Penjaminan Mutu (PPM)</option>
+      <option value="PPPM">Pusat Penelitian dan Pengabdian Kepada Masyarakat (PPPM)</option>
+      <option value="Laboratorium Dasar">Laboratorium Dasar</option>
+      <option value="Laboratorium Terapan">Laboratorium Terapan</option>
+      <option value="Kebun Percobaan">Kebun Percobaan</option>
+      <option value="Workshop">Workshop</option>
+      <option value="BAA">Bagian Administrasi Akademik (BAA)</option>
+      <option value="Akuntansi dan Keuangan">Bagian Akuntansi dan Keuangan</option>
+      <option value="SDM">Bagian Sumber Daya Manusia (SDM)</option>
+      <option value="Kemahasiswaan & Alumni">Bagian Kemahasiswaan &amp; Alumni</option>
+      <option value="UPT Komputer">UPT Komputer</option>
+      <option value="UPT Perpustakaan">UPT Perpustakaan</option>
+      <option value="Marketing dan Admisi">Bagian Marketing dan Admisi</option>
+      <option value="Bagian Umum">Bagian Umum</option>
+      <option value="Pembelian & Logistik">Bagian Pembelian &amp; Logistik</option>
+      <option value="Kerja Sama">Bagian Kerja Sama</option>
+      <option value="Sekretaris Direksi">Sekretaris Direksi</option>
+    </select>
+   </div>
+   <div><label for="jab">Jabatan</label><input id="jab" placeholder="mis. Dosen, Mahasiswa, Staf" required></div>
+   <div style="grid-column:1/-1"><label for="email">Email</label><input id="email" type="email" required></div>
+   <div><label for="u">Username</label><input id="u" autocomplete="username" minlength="4" required></div>
+   <div><label for="p">Kata sandi</label><input id="p" type="password" autocomplete="new-password" minlength="6" required></div>
+   <div style="grid-column:1/-1"><label for="p2">Ulangi kata sandi</label><input id="p2" type="password" autocomplete="new-password" required></div></div>
+  <div id="err" class="alert bad" hidden style="margin-top:14px"></div>
+  <button class="btn or" style="width:100%;justify-content:center;margin-top:18px">Daftar &amp; masuk</button>
+  <p style="text-align:center">Sudah punya akun? <a href="login.html">Masuk</a></p>
+  <div class="demo">Atasan / Kaprodi dan GA tidak perlu mendaftar. Mereka langsung masuk dari halaman login.</div></form></div></div>
+<script src="assets/js/akun_atasan.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+tickClock();
+$('#f').addEventListener('submit',e=>{e.preventDefault();const err=$('#err');err.hidden=false;
+ if($('#p').value!==$('#p2').value){err.textContent='Kata sandi tidak sama.';return}
+ const m=Auth.register({u:$('#u').value.trim(),p:$('#p').value,nama:$('#nama').value.trim(),nid:$('#nid').value.trim(),hp:$('#hp').value.trim(),unit:$('#unit').value.trim(),jab:$('#jab').value.trim(),email:$('#email').value.trim()});
+ if(m){err.textContent=m;return}
+ Auth.login('pemohon',$('#u').value.trim(),$('#p').value);location.href=ROLE_PAGE.pemohon});
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk · Peminjaman Politeknik CWE</title><link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/style.css"></head>
+<body data-root=""><div class="auth">
+ <div class="side"><img src="assets/img/logo.png" alt="Logo Politeknik CWE"><h1>Peminjaman Ruang &amp; Barang</h1><p style="opacity:.8;max-width:340px">Politeknik Kelapa Sawit Citra Widya Edukasi</p><div data-pill></div></div>
+ <div class="form"><form class="box" id="f">
+  <h2>Masuk</h2><p style="color:var(--mute)">Masukkan username dan kata sandi Anda.</p>
+  <label for="u">Username</label><input id="u" autocomplete="username" required>
+  <label for="p" style="margin-top:12px">Kata sandi</label><input id="p" type="password" autocomplete="current-password" required>
+  <div id="err" class="alert bad" hidden style="margin-top:14px">Username atau kata sandi tidak cocok. Pemohon yang belum punya akun harus mendaftar dulu.</div>
+  <button class="btn or" style="width:100%;justify-content:center;margin-top:18px">Masuk</button>
+  <p style="text-align:center"><a href="index.html">← Lihat ketersediaan tanpa login</a></p>
+  <p id="reg" style="text-align:center;margin:6px 0 0">Pemohon belum punya akun? <a href="register.html"><b>Daftar di sini</b></a></p>
+  <div class="demo">29 akun Atasan / Kaprodi (28 pimpinan unit &amp; prodi) serta GA sudah aktif di sistem (sandi default: <code>Cwe@2026</code>), tidak perlu mendaftar.</div></form></div></div>
+<script src="assets/js/akun_atasan.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+tickClock();
+$('#f').addEventListener('submit',e=>{e.preventDefault();const r=Auth.auto($('#u').value.trim(),$('#p').value);
+ if(r)location.href=ROLE_PAGE[r];else $('#err').hidden=false});
+</script></body></html>

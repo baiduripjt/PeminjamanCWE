@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pemohon · Peminjaman Politeknik CWE</title>
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+  <header class="top" id="top"></header>
+
+  <main class="wrap page">
+    <h1>Halo, <span id="nm"></span></h1>
+    <div id="offline" class="alert bad" hidden>Pengajuan sedang offline. Formulir hanya bisa dikirim pukul 08:00–17:00 WIB.</div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <div class="tabs" style="margin-bottom:0">
+        <button type="button" class="on" data-t="dash">Dashboard</button>
+        <button type="button" data-t="form">Ajukan peminjaman</button>
+        <button type="button" data-t="riwayat">Riwayat saya</button>
+      </div>
+
+    </div>
+
+    <div id="dash"></div>
+    <div id="riwayat" hidden></div>
+
+    <form id="form" class="card" autocomplete="off" hidden>
+      <div class="form-head">
+        <div><img src="../assets/img/logo.png" alt="Logo CWE"></div>
+        <div><span><h3>FORMULIR PENGGUNAAN RUANG</h3><em>(Ruang Kelas / Ruang Meeting / Auditorium)</em></span></div>
+        <div>
+          <dl>
+            <dt>Kode / No.</dt><dd>CWE-FORM-</dd>
+            <dt>Versi / Revisi</dt><dd>01</dd>
+            <dt>Tgl. Berlaku</dt><dd>18 Mei 2026</dd>
+          </dl>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>A. Data pemohon</legend>
+        <div class="grid g2">
+          <div><label>Tanggal pengajuan</label><input id="tgl" readonly></div>
+          <div><label for="nama">Nama pemohon</label><input id="nama" required></div>
+          <div><label for="nid">NIDN / NIP / NIM</label><input id="nid" required></div>
+          <div><label for="unit">Unit / Prodi / Bagian</label><input id="unit" required></div>
+          <div><label for="jab">Jabatan</label><input id="jab" required></div>
+          <div><label for="hp">No. HP / WA</label><input id="hp" type="tel" required></div>
+          <div style="grid-column:1/-1"><label for="email">Email</label><input id="email" type="email" required></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>B. Data kegiatan</legend>
+        <div class="grid g2">
+          <div style="grid-column:1/-1"><label for="judul">Nama / judul kegiatan</label><input id="judul" required></div>
+          <div style="grid-column:1/-1"><label>Jenis kegiatan</label><div class="checks" id="jenisK"></div></div>
+          <div><label for="peserta">Jumlah peserta</label><input id="peserta" type="number" min="1" required></div>
+          <div><label for="pjk">Penanggung jawab kegiatan</label><input id="pjk" required></div>
+        </div>
+      </fieldset>
+
+      
+    
+     <fieldset>
+        <legend>C. Detail peminjaman ruang</legend>
+        <div class="grid g3" style="margin-bottom:14px">
+          <div>
+            <label for="gedung">Gedung</label>
+            <select id="gedung">
+              <option value="Gedung 1">Gedung 1</option>
+              <option value="Gedung 2">Gedung 2</option>
+              <option value="Prasarana">Prasarana</option>
+            </select>
+          </div>
+          <div>
+            <label for="jenisR">Jenis ruang</label>
+            <select id="jenisR">
+              <option value="">Semua</option>
+              <option value="Kelas">Kelas</option>
+              <option value="Rapat">Rapat</option>
+              <option value="Lab">Lab</option>
+              <option value="Auditorium">Auditorium</option>
+              <option value="Ruangan Terbuka">Ruangan Terbuka</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label for="ruang">Ruang</label>
+            <select id="ruang" required></select>
+          </div>
+        </div>
+
+        <div class="grid g3" style="margin-bottom:14px">
+          <div>
+            <label for="tanggalAwal">Tanggal awal peminjaman</label>
+            <input type="date" id="tanggalAwal" required>
+          </div>
+          <div>
+            <label for="tanggalAkhir">Tanggal akhir peminjaman</label>
+            <input type="date" id="tanggalAkhir" required>
+          </div>
+          <div></div>
+        </div>
+
+        <div class="grid g3" style="margin-bottom:14px">
+          <div>
+            <label for="mulai">Mulai</label>
+            <input type="time" id="mulai" required>
+          </div>
+          <div>
+            <label for="selesai">Selesai</label>
+            <input type="time" id="selesai" required>
+          </div>
+          <div></div>
+        </div>
+
+        <div class="grid g3">
+          <div>
+            <label for="sifat">Sifat penggunaan</label>
+            <select id="sifat">
+              <option>Sekali pakai</option>
+              <option>Berkala / rutin</option>
+            </select>
+          </div>
+          <div style="grid-column:span 2">
+            <label for="jadwal">Jadwal berkala (jika rutin)</label>
+            <input id="jadwal" placeholder="mis. setiap Senin 08:00–10:00">
+          </div>
+        </div>
+        <div id="info" class="alert wait" hidden style="margin-top:14px"></div>
+      </fieldset>
+              
+      <fieldset>
+        <legend>D. Kebutuhan fasilitas</legend>
+        <div class="grid g3" style="margin-bottom:14px">
+          <div><label for="fasTglAwal">Tanggal awal fasilitas</label><input type="date" id="fasTglAwal"></div>
+          <div><label for="fasTglAkhir">Tanggal akhir fasilitas</label><input type="date" id="fasTglAkhir"></div>
+          <div></div>
+          <div><label for="fasMulai">Mulai</label><input type="time" id="fasMulai"></div>
+          <div><label for="fasSelesai">Selesai</label><input type="time" id="fasSelesai"></div>
+          <div></div>
+        </div>
+        <div class="grid g3" id="fas"></div>
+        <div style="margin-top:14px">
+          <div class="grid g3" style="align-items:end">
+            <div style="grid-column:span 2">
+              <label for="fasLainnya">Lainnya </label>
+              <select id="fasLainnya">
+              <option value="">-- Pilih alat / barang lainnya --</option>
+              <optgroup label="Alat Bengkel">
+                <option value="Bor Duduk" data-stok="1">Bor Duduk (Stok: 1)</option>
+                <option value="Bor Tangan" data-stok="1">Bor Tangan (Stok: 1)</option>
+                <option value="Gerinda" data-stok="1">Gerinda (Stok: 1)</option>
+                <option value="Gerinda Tangan" data-stok="1">Gerinda Tangan (Stok: 1)</option>
+                <option value="Kaca mata las" data-stok="17">Kaca mata las (Stok: 17)</option>
+                <option value="Kunci Set Pasring" data-stok="2">Kunci Set Pasring (Stok: 2)</option>
+                <option value="MPH 4331 Matsumoto Bor Tanah" data-stok="1">MPH 4331 Matsumoto Bor Tanah (Stok: 1)</option>
+                <option value="Mesin Inpek Rens" data-stok="1">Mesin Inpek Rens (Stok: 1)</option>
+                <option value="Mesin Las" data-stok="4">Mesin Las (Stok: 4)</option>
+                <option value="Mesin Power Drill FP0525P" data-stok="1">Mesin Power Drill FP0525P (Stok: 1)</option>
+                <option value="Obeng Set" data-stok="2">Obeng Set (Stok: 2)</option>
+                <option value="Palu" data-stok="4">Palu (Stok: 4)</option>
+                <option value="Palu Godam" data-stok="3">Palu Godam (Stok: 3)</option>
+                <option value="Tanika Drilling Machine" data-stok="1">Tanika Drilling Machine (Stok: 1)</option>
+                <option value="Tasco Gergaji Mesin Powerdex" data-stok="1">Tasco Gergaji Mesin Powerdex (Stok: 1)</option>
+                <option value="Tasco Mist Blower MD 160" data-stok="1">Tasco Mist Blower MD 160 (Stok: 1)</option>
+                <option value="Tasco Mist Blower MTF 700" data-stok="1">Tasco Mist Blower MTF 700 (Stok: 1)</option>
+                <option value="Trafo Las" data-stok="3">Trafo Las (Stok: 3)</option>
+              </optgroup>
+              <optgroup label="Alat Praktikum Kebun">
+                <option value="Angkong" data-stok="9">Angkong (Stok: 9)</option>
+                <option value="Apron" data-stok="10">Apron (Stok: 10)</option>
+                <option value="Arit" data-stok="13">Arit (Stok: 13)</option>
+                <option value="Batu Asa" data-stok="10">Batu Asa (Stok: 10)</option>
+                <option value="Blencong" data-stok="9">Blencong (Stok: 9)</option>
+                <option value="Cangkul" data-stok="40">Cangkul (Stok: 40)</option>
+                <option value="Cangkul Dodos" data-stok="12">Cangkul Dodos (Stok: 12)</option>
+                <option value="Dodos" data-stok="21">Dodos (Stok: 21)</option>
+                <option value="Egrek" data-stok="15">Egrek (Stok: 15)</option>
+                <option value="Gancu" data-stok="32">Gancu (Stok: 32)</option>
+                <option value="Garpu Tanah" data-stok="10">Garpu Tanah (Stok: 10)</option>
+                <option value="Golok" data-stok="5">Golok (Stok: 5)</option>
+                <option value="Kaca Mata Panen" data-stok="38">Kaca Mata Panen (Stok: 38)</option>
+                <option value="Kapak" data-stok="16">Kapak (Stok: 16)</option>
+                <option value="Kenapsack" data-stok="24">Kenapsack (Stok: 24)</option>
+                <option value="Koret" data-stok="13">Koret (Stok: 13)</option>
+                <option value="Linggis" data-stok="8">Linggis (Stok: 8)</option>
+                <option value="Masker Semprot" data-stok="6">Masker Semprot (Stok: 6)</option>
+                <option value="Mata Pisau Egrek" data-stok="20">Mata Pisau Egrek (Stok: 20)</option>
+                <option value="Meteran" data-stok="2">Meteran (Stok: 2)</option>
+                <option value="Parang Pendek" data-stok="9">Parang Pendek (Stok: 9)</option>
+                <option value="Parang panjang" data-stok="13">Parang panjang (Stok: 13)</option>
+                <option value="Pipa Egrek Panjang" data-stok="10">Pipa Egrek Panjang (Stok: 10)</option>
+                <option value="Pipa Egrek Pendek" data-stok="34">Pipa Egrek Pendek (Stok: 34)</option>
+                <option value="Skop" data-stok="7">Skop (Stok: 7)</option>
+                <option value="Skop Mini" data-stok="13">Skop Mini (Stok: 13)</option>
+                <option value="Timbangan" data-stok="5">Timbangan (Stok: 5)</option>
+                <option value="Tojok" data-stok="20">Tojok (Stok: 20)</option>
+              </optgroup>
+              <optgroup label="Audio">
+                <option value="Live Sound" data-stok="1">Live Sound (Stok: 1)</option>
+                <option value="Mic" data-stok="12">Mic (Stok: 12)</option>
+                <option value="Microphone Wireless" data-stok="2">Microphone Wireless (Stok: 2)</option>
+                <option value="Mixer" data-stok="2">Mixer (Stok: 2)</option>
+                <option value="Power" data-stok="3">Power (Stok: 3)</option>
+                <option value="Sound System" data-stok="7">Sound System (Stok: 7)</option>
+                <option value="Speaker" data-stok="7">Speaker (Stok: 7)</option>
+                <option value="Stand Mic" data-stok="7">Stand Mic (Stok: 7)</option>
+              </optgroup>
+              <optgroup label="Multimedia">
+                <option value="Headphone" data-stok="4">Headphone (Stok: 4)</option>
+                <option value="Kamera" data-stok="2">Kamera (Stok: 2)</option>
+                <option value="Lampu Studio" data-stok="2">Lampu Studio (Stok: 2)</option>
+              </optgroup>
+              <optgroup label="Perlengkapan Acara">
+                <option value="Karpet Merah" data-stok="1">Karpet Merah (Stok: 1)</option>
+                <option value="Kursi Acara" data-stok="264">Kursi Acara (Stok: 264)</option>
+                <option value="Meja Pingpong" data-stok="1">Meja Pingpong (Stok: 1)</option>
+                <option value="Mimbar" data-stok="2">Mimbar (Stok: 2)</option>
+                <option value="Panggung" data-stok="1">Panggung (Stok: 1)</option>
+                <option value="Troli" data-stok="3">Troli (Stok: 3)</option>
+              </optgroup>
+              <optgroup label="Presentasi">
+                <option value="Layar Proyektor" data-stok="7">Layar Proyektor (Stok: 7)</option>
+                <option value="Proyektor" data-stok="11">Proyektor (Stok: 11)</option>
+              </optgroup>
+              </select>
+            </div>
+            <div>
+              <label for="fasLainnyaQty">Jumlah item</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="number" id="fasLainnyaQty" min="1" value="1" placeholder="Jumlah item">
+                <button type="button" class="btn" id="btnTambahLainnya" style="white-space:nowrap">+ Tambah</button>
+              </div>
+            </div>
+          </div>
+          <div id="fasLainnyaList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>E. Ketentuan &amp; pengesahan</legend>
+        <ol class="terms">
+          <li>Pemohon wajib mengajukan formulir minimal 2 (dua) hari kerja sebelum tanggal penggunaan.</li>
+          <li>Penggunaan ruang harus sesuai dengan jadwal dan jenis kegiatan yang disetujui.</li>
+          <li>Pemohon bertanggung jawab atas kebersihan, kerapian, dan kondisi ruang serta fasilitas selama penggunaan.</li>
+          <li>Segala bentuk kerusakan fasilitas akibat kelalaian menjadi tanggung jawab penuh pemohon/penanggung jawab kegiatan.</li>
+          <li>Penggunaan ruang di luar jam kerja wajib mendapat persetujuan tertulis dari Kabag Umum/Sarpras.</li>
+          <li>Dilarang memindahkan atau mengubah tata letak ruang tanpa izin.</li>
+          <li>Pemohon wajib mematikan proyektor dan AC setelah acara selesai.</li>
+          <li>Pemohon wajib mengembalikan kunci dan menyerahkan ruang dalam kondisi semula setelah kegiatan selesai.</li>
+          <li>Pembatalan peminjaman harus disampaikan minimal 1 (satu) hari sebelumnya.</li>
+        </ol>
+        <p><b>Dengan menandatangani formulir ini, pemohon menyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan di atas.</b></p>
+        <div class="checks"><label><input type="checkbox" id="setuju" required> Saya sudah membaca dan menyetujui seluruh ketentuan.</label></div>
+      </fieldset>
+
+      <button class="btn or" id="kirim">Kirim pengajuan</button>
+    </form>
+  </main>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/akun_atasan.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/common-ui.js"></script>
+  <script src="../assets/js/pemohon.js"></script>
+
+ 
+</body>
+</html>
