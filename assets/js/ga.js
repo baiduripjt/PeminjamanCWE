@@ -1,15 +1,42 @@
 const U = Auth.guard('ga');
+<<<<<<< HEAD
 if (!U) throw new Error('Belum masuk');
+=======
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
 header();
 tickClock();
 let mode = 'dash';
 
+<<<<<<< HEAD
+=======
+const waText = b => {
+  const r = b.ruang || {}, k = b.kegiatan || {}, p = b.pemohon || {};
+  const t1 = r.tanggalAwal || r.tanggal || '-', t2 = r.tanggalAkhir || t1;
+  const tgl = t1 === t2 ? fmtDate(t1) : `${fmtDate(t1)} s/d ${fmtDate(t2)}`;
+  const fas = (b.fasilitas && b.fasilitas.length)
+    ? b.fasilitas.map(f => `${f.nama} (x${f.jumlah})`).join(', ')
+    : '-';
+  const atasan = b.delegasiAtasan
+    ? `\nAtasan / Kaprodi: ${b.delegasiAtasan.namaAtasan || '-'} (${b.delegasiAtasan.tag || 'Kaprodi'})`
+    : '';
+  const accGa = (b.ga && b.ga.nama) ? `\nACC Akhir GA: ${b.ga.nama} (${b.ga.jabatan || 'Kepala Bagian Umum'})` : '';
+
+  return `*PEMINJAMAN DISETUJUI* (${b.id})\nKegiatan: ${k.judul || '-'}\nJenis: ${(k.jenis && k.jenis.length) ? k.jenis.join(', ') : '-'}\nPemohon: ${p.nama || '-'} (${p.nid || '-'}) · ${p.unit || '-'} (${p.jab || '-'})\nNo. HP/WA: ${p.hp || '-'}\nRuang: ${r.nama || '-'} (${r.gedung || '-'})\nTanggal: ${tgl}\nJam: ${r.mulai || '-'}–${r.selesai || '-'} WIB\nSifat: ${r.sifat || 'Sekali pakai'}${r.jadwal ? ` (${r.jadwal})` : ''}\nPeserta: ${k.peserta || 0} orang\nPJK: ${k.pjk || '-'}${atasan}${accGa}\nFasilitas: ${fas}`;
+};
+
+const waLink = b => `https://wa.me/6283160386792?text=${encodeURIComponent(waText(b))}`;
+
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
 function dash() {
   const a = Store.all(), t = nowWIB().date;
   const c = s => a.filter(b => s.includes(b.status)).length;
   const today = Store.approvedOn(t);
   const w = a.filter(b => b.status === 'menunggu_ga');
+<<<<<<< HEAD
   const bentrok = w.filter(b => bookingConflicts(b).length).length;
+=======
+  const bentrok = w.filter(b => roomConflicts(b.ruang.roomId, b.ruang.tanggal, b.ruang.mulai, b.ruang.selesai, b.id).length).length;
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
 
   $('#dash').innerHTML =
     statCards([
@@ -22,6 +49,7 @@ function dash() {
     `<div class="dgrid">
       <div class="card">
         <h3>Ruangan dipakai hari ini</h3>
+<<<<<<< HEAD
         ${miniTable(today, [['Ruang', b => esc(b.ruang.nama) + ' <small>(' + esc(b.ruang.gedung) + ')</small>'], ['Jam', b => esc(b.ruang.mulai) + '–' + esc(b.ruang.selesai)], ['Kegiatan', b => esc(b.kegiatan.judul)]], 'Tidak ada ruangan yang dipinjam hari ini.')}
         <h3 style="margin-top:20px">Menunggu ACC akhir GA</h3>
         ${miniTable(w.slice(0, 5), [['Pemohon', b => esc(b.pemohon.nama)], ['Ruang', b => esc(b.ruang.nama)], ['Tanggal', b => esc(fmtRangeShort(b.ruang))]], 'Tidak ada antrean.')}
@@ -29,33 +57,54 @@ function dash() {
       <div class="card">
         <h3>Barang dipinjam hari ini</h3>
         ${barRows(ALL_ITEMS.map(e => ({ l: e.name, n: equipUsed(e.id, t) })).filter((x, i) => i < EQUIPMENT.length || x.n))}
+=======
+        ${miniTable(today, [['Ruang', b => b.ruang.nama + ' <small>(' + b.ruang.gedung + ')</small>'], ['Jam', b => b.ruang.mulai + '–' + b.ruang.selesai], ['Kegiatan', b => b.kegiatan.judul]], 'Tidak ada ruangan yang dipinjam hari ini.')}
+        <h3 style="margin-top:20px">Menunggu ACC akhir GA</h3>
+        ${miniTable(w.slice(0, 5), [['Pemohon', b => b.pemohon.nama], ['Ruang', b => b.ruang.nama], ['Tanggal', b => b.ruang.tanggal]], 'Tidak ada antrean.')}
+      </div>
+      <div class="card">
+        <h3>Barang dipinjam hari ini</h3>
+        ${barRows(EQUIPMENT.map(e => ({ l: e.name, n: equipUsed(e.id, t) })))}
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
         <p style="color:var(--mute);font-size:13px">Stok total: ${EQUIPMENT.map(e => e.name.split(' ')[0] + ' ' + e.total).join(' · ')}</p>
         <h3 style="margin-top:20px">Ringkasan keputusan GA</h3>
         ${barRows([
           { l: 'Disetujui', n: c(['disetujui']), col: 'var(--ok)' },
           { l: 'Ditolak GA', n: c(['ditolak_ga']), col: 'var(--bad)' },
+<<<<<<< HEAD
           { l: 'Dibatalkan pemohon', n: c(['dibatalkan']), col: 'var(--mute)' },
+=======
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
           { l: 'Menunggu GA', n: w.length, col: 'var(--gold)' }
         ])}
       </div>
     </div>`;
 }
 
+<<<<<<< HEAD
 const stockShort = b => (b.fasilitas || []).filter(f => {
   const e = ALL_ITEMS.find(x => x.id === f.id);
   return e && f.jumlah > e.total - equipUsedMax(f.id, fasWin(b), b.id);
 });
 
+=======
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
 function draw() {
   $('#dash').hidden = mode !== 'dash';
   $('#list').hidden = mode === 'dash';
   if (mode === 'dash') return dash();
 
+<<<<<<< HEAD
   const l = Store.all().filter(b => mode === 'baru' ? b.status === 'menunggu_ga' : ['disetujui', 'ditolak_ga', 'dibatalkan'].includes(b.status));
+=======
+  const all = Store.all();
+  const l = all.filter(b => mode === 'baru' ? b.status === 'menunggu_ga' : ['disetujui', 'ditolak_ga'].includes(b.status));
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
 
   $('#list').innerHTML = l.length ? l.map(b => {
     let ex = '';
     if (b.status === 'menunggu_ga') {
+<<<<<<< HEAD
       const c = bookingConflicts(b), short = stockShort(b);
       ex = c.length
         ? `<div class="alert bad" style="margin-top:12px"><b>Bentrok:</b> ${esc(b.ruang.nama)} sudah dipinjam ${esc(fmtRangeShort(c[0].ruang))}, ${esc(c[0].ruang.mulai)}–${esc(c[0].ruang.selesai)} oleh ${esc(c[0].pemohon.nama)} (${esc(c[0].kegiatan.judul)}). Pengajuan harus ditolak.</div>`
@@ -79,6 +128,33 @@ function draw() {
     } else if (b.status === 'dibatalkan' && b.batal && b.batal.setelahDisetujui) {
       ex = `<div style="margin-top:10px"><a class="btn ghost" target="_blank" rel="noopener" href="${waUrl(CONFIG.SECURITY_WA, waTextBatal(b))}">Kabari Security/OB (pembatalan) via WhatsApp</a></div>`;
     }
+=======
+      const c = roomConflicts(b.ruang.roomId, b.ruang.tanggal, b.ruang.mulai, b.ruang.selesai, b.id);
+      const short = b.fasilitas.filter(f => {
+        const e = EQUIPMENT.find(x => x.id === f.id);
+        return e && f.jumlah > e.total - equipUsed(f.id, b.ruang.tanggal);
+      });
+
+      ex = c.length
+        ? `<div class="alert bad" style="margin-top:12px"><b>Bentrok:</b> ${b.ruang.nama} sudah dipinjam ${c[0].ruang.mulai}–${c[0].ruang.selesai} oleh ${c[0].pemohon.nama} (${c[0].kegiatan.judul}). Pengajuan harus ditolak.</div>`
+        : `<div class="alert ok" style="margin-top:12px">Ruangan kosong pada waktu ini.</div>`;
+
+      if (short.length) {
+        ex += `<div class="alert wait">Stok kurang: ${short.map(f => f.nama).join(', ')}.</div>`;
+      }
+
+      ex += `<textarea data-n="${b.id}" placeholder="Catatan keputusan ${c.length ? '(alasan penolakan)' : '(opsional)'}"></textarea>
+             <div style="display:flex;gap:8px;margin-top:10px">
+               <button class="btn ok" data-a="${b.id}" ${c.length || short.length ? 'disabled' : ''}>ACC Akhir (Setujui)</button>
+               <button class="btn bad" data-r="${b.id}">Tolak</button>
+             </div>`;
+    } else if (b.status === 'disetujui') {
+      const penentu = (b.ga && b.ga.nama) ? `${b.ga.nama} (${b.ga.jabatan || 'Kepala Bagian Umum'})` : U.nama;
+      ex = `<div class="alert ok" style="margin-top:12px">ACC terakhir oleh: <b>${penentu}</b></div>
+            <a class="btn ok" style="margin-top:10px" target="_blank" rel="noopener" href="${waLink(b)}">Kirim ke Security/OB via WhatsApp</a>`;
+    }
+
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
     return reqCard(b, ex);
   }).join('') : `<div class="card empty">${mode === 'baru' ? 'Tidak ada pengajuan yang menunggu keputusan GA.' : 'Belum ada keputusan.'}</div>`;
 
@@ -89,6 +165,7 @@ function draw() {
 function decide(id, ok) {
   const n = $(`[data-n="${id}"]`).value.trim();
   if (!ok && !n) return toast('Isi alasan penolakan.');
+<<<<<<< HEAD
   const cur = Store.all().find(x => x.id === id);
   if (!cur || cur.status !== 'menunggu_ga') return toast('Status pengajuan sudah berubah. Muat ulang halaman.');
   if (ok) {
@@ -103,6 +180,29 @@ function decide(id, ok) {
 
   toast(ok ? `ACC akhir oleh ${U.nama}. Kirim datanya ke security lewat WhatsApp.` : 'Pengajuan ditolak.');
   mode = 'selesai';
+=======
+
+  if (ok) {
+    const b = Store.all().find(x => x.id === id);
+    if (roomConflicts(b.ruang.roomId, b.ruang.tanggal, b.ruang.mulai, b.ruang.selesai, id).length) {
+      return toast('Ruang bentrok, tidak bisa disetujui.');
+    }
+  }
+
+  Store.update(id, b => {
+    b.status = ok ? 'disetujui' : 'ditolak_ga';
+    b.ga = {
+      nama: U.nama,
+      jabatan: U.jabatan,
+      tanggal: nowWIB().date,
+      catatan: n
+    };
+    if (ok) b.security = { dicatat: false };
+  });
+
+  toast(ok ? `ACC akhir oleh ${U.nama}. Kirim datanya ke security lewat WhatsApp.` : 'Pengajuan ditolak.');
+  mode = ok ? 'selesai' : mode;
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
   $$('.tabs button').forEach(t => t.classList.toggle('on', t.dataset.t === mode));
   draw();
 }
@@ -392,7 +492,10 @@ draw();
         const hdr = Object.keys(rows[0] || { No: '', Kode: '', Kegiatan: '' });
         const csv = [hdr.join(';'), ...rows.map(r => hdr.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(';'))].join('\r\n');
         saveBlob('\uFEFF' + csv, `Arsip_Peminjaman_GA_${tgl}.csv`, 'text/csv;charset=utf-8;');
+<<<<<<< HEAD
         if (typeof toast === 'function') toast('Library Excel tidak termuat (offline), file diunduh sebagai CSV yang tetap bisa dibuka di Excel.');
+=======
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
       }
       return;
     }
@@ -410,6 +513,7 @@ draw();
 
     if (menu && !menu.contains(e.target)) setOpen(false);
   });
+<<<<<<< HEAD
 })();
 
 /* ===== Cadangkan / pulihkan data (pemindahan manual antar-browser selama belum ada backend) ===== */
@@ -443,3 +547,6 @@ draw();
     } catch (err) { toast('Gagal memulihkan: ' + err.message); }
   });
 })();
+=======
+})();
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5

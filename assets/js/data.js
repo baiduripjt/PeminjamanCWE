@@ -21,10 +21,16 @@ const ROOMS = [
   { id: 18, name: 'Workshop', gedung: 'Gedung 1', jenis: 'Lainnya', seats: 4 },
   { id: 19, name: 'Workshop lt. 2', gedung: 'Gedung 1', jenis: 'Lainnya', seats: 20 },
 
+<<<<<<< HEAD
   // --- LAPANGAN SARANA ---
   // --- PRASARANA ---
  // --- PRASARANA ---
   { id: 20, name: 'Lapangan Sarana', gedung: 'Lapangan Sarana', jenis: 'Ruangan Terbuka', seats: 0 },
+=======
+  // --- LAPANGAN SARANA / PRASARANA ---
+  { id: 20, name: 'Ruangan Terbuka-Lapangan', gedung: 'Prasarana', jenis: 'Ruangan Terbuka', seats: 5 },
+
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
   // --- GEDUNG 2 ---
   { id: 21, name: 'Ruangan Kelas 8.1', gedung: 'Gedung 2', jenis: 'Kelas', seats: 36 },
   { id: 22, name: 'Ruangan Kelas 8.2', gedung: 'Gedung 2', jenis: 'Kelas', seats: 36 },
@@ -82,8 +88,14 @@ const ROOMS = [
   { id: 74, name: 'Perpustakaan lt 1', gedung: 'Gedung 2', jenis: 'Lainnya', seats: 73 },
   { id: 75, name: 'Ruangan BAAK', gedung: 'Gedung 2', jenis: 'Lainnya', seats: 4 },
   { id: 76, name: 'Ruangan Podcast', gedung: 'Gedung 2', jenis: 'Lainnya', seats: 5 }
+<<<<<<< HEAD
 ]
 
+=======
+];
+
+// Fasilitas utama yang tampil sebagai kartu di index.html
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
 const EQUIPMENT = [
   { id: 'proyektor', name: 'LCD Projector / TV', total: 45 },
   { id: 'laptop', name: 'Laptop', total: 20 },
@@ -166,4 +178,49 @@ const INVENTARIS_CWE = [
   { id: 'proyektor_barang', name: 'Proyektor', kategori: 'Presentasi', total: 11 }
 ];
 
+<<<<<<< HEAD
 const ALL_ITEMS=[...EQUIPMENT,...INVENTARIS_CWE];
+=======
+function getAllEquipmentPool() {
+  const extra = typeof INVENTARIS_CWE !== 'undefined' && Array.isArray(INVENTARIS_CWE) ? INVENTARIS_CWE : [];
+  return [...EQUIPMENT, ...extra];
+}
+
+function getEquipmentWithStock(items = EQUIPMENT) {
+  const list = typeof Store !== 'undefined' && typeof Store.all === 'function' ? Store.all() : [];
+  const statusAktif = ['menunggu_pj', 'menunggu_ga', 'disetujui', 'disetujui_ga', 'acc_ga'];
+  const terpakaiById = {};
+  const terpakaiByName = {};
+
+  list.forEach((req) => {
+    const st = String(req?.status || '').toLowerCase();
+    if (!statusAktif.includes(st)) return;
+    const fas = Array.isArray(req?.fasilitas) ? req.fasilitas : [];
+    fas.forEach((f) => {
+      const qty = Math.max(0, Number(f?.jumlah || 0));
+      if (!qty) return;
+      if (f?.id) terpakaiById[f.id] = (terpakaiById[f.id] || 0) + qty;
+      if (f?.nama) {
+        const k = String(f.nama).trim().toLowerCase();
+        terpakaiByName[k] = (terpakaiByName[k] || 0) + qty;
+      }
+    });
+  });
+
+  return items.map((eq) => {
+    const byId = terpakaiById[eq.id] || 0;
+    const byName = terpakaiByName[String(eq.name || '').trim().toLowerCase()] || 0;
+    const dipinjam = Math.min(Number(eq.total || 0), Math.max(byId, byName));
+    const tersedia = Math.max(0, Number(eq.total || 0) - dipinjam);
+    return { ...eq, dipinjam, tersedia };
+  });
+}
+
+function getDashboardBarangSummary() {
+  const allStock = getEquipmentWithStock(getAllEquipmentPool());
+  const totalBarang = allStock.reduce((acc, x) => acc + Number(x.total || 0), 0);
+  const barangDipinjam = allStock.reduce((acc, x) => acc + Number(x.dipinjam || 0), 0);
+  const barangTersedia = Math.max(0, totalBarang - barangDipinjam);
+  return { totalBarang, barangTersedia, barangDipinjam, items: allStock };
+}
+>>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
