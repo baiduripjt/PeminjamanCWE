@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GA · Peminjaman Politeknik CWE</title><link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css"></head>
+<body data-root="../"><header class="top" id="top"></header>
+<main class="wrap page"><h1>Persetujuan General Affair</h1>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+  <div class="tabs" style="margin-bottom:0">
+    <button type="button" class="on" data-t="dash">Dashboard</button>
+    <button type="button" data-t="baru">Menunggu keputusan</button>
+    <button type="button" class="t" data-t="selesai">Riwayat keputusan</button>
+  </div>
+
+  <div style="position:relative;margin-left:auto;z-index:200">
+    <button type="button" class="btn ok" id="btnDownloadArsip" aria-expanded="false" aria-controls="dropdownArsip">
+      Download &#9662;
+    </button>
+    <div id="dropdownArsip" style="display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 25px rgba(15,23,42,.14);padding:6px;z-index:210;flex-direction:column;gap:4px">
+      <button type="button" class="btn ghost" id="btnPdf" style="justify-content:flex-start;border:none;text-align:left;width:100%">
+        Download PDF
+      </button>
+      <button type="button" class="btn ghost" id="btnExcel" style="justify-content:flex-start;border:none;text-align:left;width:100%">
+        Download Excel (.xlsx)
+      </button>
+      <hr style="border:0;border-top:1px solid #e2e8f0;margin:4px 0;width:100%">
+      <button type="button" class="btn ghost" id="btnBackup" style="justify-content:flex-start;border:none;text-align:left;width:100%">Cadangkan data (JSON)</button>
+      <button type="button" class="btn ghost" id="btnRestore" style="justify-content:flex-start;border:none;text-align:left;width:100%">Pulihkan data (JSON)</button>
+      <input type="file" id="fileRestore" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</div>
+<p style="color:var(--mute)">Sistem memeriksa otomatis apakah ruangan sudah dipinjam pada tanggal dan jam yang sama. Jika bentrok, pengajuan ditolak.</p>
+
+<div id="dash"></div><div id="list"></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="../assets/js/data.js"></script><script src="../assets/js/akun_atasan.js"></script><script src="../assets/js/app.js"></script><script src="../assets/js/common-ui.js"></script>
+<script src="../assets/js/ga.js"></script></body></html>

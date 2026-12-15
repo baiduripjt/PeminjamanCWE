@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security / OB · Peminjaman Politeknik CWE</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><header class="top" id="top"></header>
+<main class="wrap page">
+  <h1>Security / OB</h1>
+  <p style="color:var(--mute);margin-top:0">Daftar peminjaman yang sudah disetujui GA. Catat saat kunci/barang diambil dan dikembalikan, dan cek keaslian bukti yang ditunjukkan pemohon.</p>
+  <div class="tabs"><button class="on" data-t="hari">Hari ini</button><button data-t="akan">Akan datang &amp; pembatalan</button><button data-t="verif">Verifikasi bukti</button></div>
+  <div id="list"></div>
+  <div id="verif" hidden class="card" style="max-width:520px">
+    <h3>Verifikasi bukti persetujuan</h3>
+    <p style="color:var(--mute);margin-top:0">Masukkan No. Pengajuan dan Kode Verifikasi yang tercetak pada bukti PDF.</p>
+    <label for="vId">No. Pengajuan</label><input id="vId" placeholder="PJM-0001" autocomplete="off">
+    <label for="vKode" style="margin-top:10px">Kode verifikasi</label><input id="vKode" placeholder="8 karakter" autocomplete="off" style="text-transform:uppercase">
+    <button type="button" class="btn or" id="vGo" style="margin-top:12px">Periksa</button>
+    <div id="vOut" style="margin-top:14px"></div>
+  </div>
+</main>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/akun_atasan.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/common-ui.js"></script>
+<script src="../assets/js/security.js"></script>
+</body></html>

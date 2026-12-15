@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atasan · Peminjaman Politeknik CWE</title><link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css"></head>
+<body data-root="../"><header class="top" id="top"></header>
+<main class="wrap page">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <h1 style="margin-bottom:4px">Persetujuan Atasan</h1>
+      <p id="subAtasan" style="color:var(--mute);margin-top:0">Periksa data pemohon sesuai unit/bagian Anda, lalu setujui agar diteruskan ke tahapan berikutnya.</p>
+    </div>
+    <div id="badgeAkunAtasan" style="display:none;padding:8px 14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:13px;font-weight:600"></div>
+  </div>
+  <div class="tabs"><button class="on" data-t="dash">Dashboard</button><button data-t="baru">Perlu diperiksa</button><button data-t="selesai">Sudah diproses</button></div>
+  <div id="dash"></div><div id="list"></div>
+</main>
+<dialog id="dlg" style="border:0;border-radius:14px;max-width:460px;width:92%;padding:22px">
+  <h3>Persetujuan &amp; mengetahui</h3>
+  <p id="dInfo" style="color:var(--mute);margin-top:0"></p>
+  <p id="dNext" style="font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;color:#334155"></p>
+  <label for="cat">Catatan (wajib jika menolak)</label><textarea id="cat"></textarea>
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn ok" id="yes">Setujui</button><button class="btn bad" id="no">Tolak</button><button class="btn ghost" id="cancel">Batal</button></div>
+</dialog>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/akun_atasan.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/common-ui.js"></script>
+<script src="../assets/js/pj.js"></script>
+</body></html>
