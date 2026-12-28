@@ -14,11 +14,11 @@
    <div><label for="unit">Unit / Prodi / Bagian</label>
     <select id="unit" required>
       <option value="">-- Pilih Unit / Prodi / Bagian --</option>
-      <option value="D4 - Teknologi Rekayasa Perangkat Lunak">D4 - Teknologi Rekayasa Perangkat Lunak </option>
       <option value="D3 - Budidaya Perkebunan Kelapa Sawit">D3 - Budidaya Perkebunan Kelapa Sawit</option>
-      <option value="D3 - Manajemen Logistik">D3 - Manajemen Logistik</option>
       <option value="D3 - Pengolahan Hasil Perkebunan Kelapa Sawit">D3 - Pengolahan Hasil Perkebunan Kelapa Sawit</option>
+      <option value="D3 - Manajemen Logistik">D3 - Manajemen Logistik</option>
       <option value="D4 - Teknologi Produksi Tanaman Perkebunan">D4 - Teknologi Produksi Tanaman Perkebunan</option>
+      <option value="D4 - Teknologi Rekayasa Perangkat Lunak">D4 - Teknologi Rekayasa Perangkat Lunak</option>
       <option value="Jurusan">Jurusan</option>
       <option value="Pimpinan - Direktur">Direktur</option>
       <option value="Pimpinan - Wakil Direktur I">Wakil Direktur I</option>
@@ -44,11 +44,7 @@
       <option value="Sekretaris Direksi">Sekretaris Direksi</option>
     </select>
    </div>
-<<<<<<< HEAD
    <div><label for="jab">Identitas</label><input id="jab" placeholder="mis. Dosen, Mahasiswa, Staf" required></div>
-=======
-   <div><label for="jab">Jabatan</label><input id="jab" placeholder="mis. Dosen, Mahasiswa, Staf" required></div>
->>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
    <div style="grid-column:1/-1"><label for="email">Email</label><input id="email" type="email" required></div>
    <div><label for="u">Username</label><input id="u" autocomplete="username" minlength="4" required></div>
    <div><label for="p">Kata sandi</label><input id="p" type="password" autocomplete="new-password" minlength="6" required></div>
@@ -60,14 +56,398 @@
 <script src="assets/js/akun_atasan.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
-tickClock();
-$('#f').addEventListener('submit',e=>{e.preventDefault();const err=$('#err');err.hidden=false;
- if($('#p').value!==$('#p2').value){err.textContent='Kata sandi tidak sama.';return}
- const m=Auth.register({u:$('#u').value.trim(),p:$('#p').value,nama:$('#nama').value.trim(),nid:$('#nid').value.trim(),hp:$('#hp').value.trim(),unit:$('#unit').value.trim(),jab:$('#jab').value.trim(),email:$('#email').value.trim()});
- if(m){err.textContent=m;return}
-<<<<<<< HEAD
- Auth.auto($('#u').value.trim(),$('#p').value);location.href=ROLE_PAGE.pemohon});
-=======
- Auth.login('pemohon',$('#u').value.trim(),$('#p').value);location.href=ROLE_PAGE.pemohon});
->>>>>>> 0b8c15b75263d3bf8ceb4064e1d313358c8fcab5
+window.addEventListener('error', (ev) => {
+  const err = document.getElementById('err');
+  if (err) {
+    err.hidden = false;
+    err.textContent = 'Error skrip: ' + (ev.message || 'terjadi kesalahan');
+  }
+});
+
+(function () {
+  if (typeof tickClock === 'function') {
+    try { tickClock(); } catch (_) {}
+  }
+
+  const U_BD = 'D3 - Budidaya Perkebunan Kelapa Sawit';
+  const U_TPHP = 'D3 - Pengolahan Hasil Perkebunan Kelapa Sawit';
+  const U_ML = 'D3 - Manajemen Logistik';
+  const U_TPTP = 'D4 - Teknologi Produksi Tanaman Perkebunan';
+  const U_TRPL = 'D4 - Teknologi Rekayasa Perangkat Lunak';
+
+  const DATA_PEGAWAI = [
+    { nama: 'A. Nur Kosim', ids: ['H002'], unit: 'Bagian Umum', jab: 'Pekerja Taman' },
+    { nama: 'Aang Kuvaini', ids: ['0415018102', '200707105'], unit: 'Pimpinan - Wakil Direktur IV', jab: 'Wadir IV' },
+    { nama: 'Abdul Rahman', ids: ['200912103'], unit: 'Bagian Umum', jab: 'Sekuriti' },
+    { nama: 'Abdulloh', ids: ['0402096703', 'DL0026'], unit: U_ML, jab: 'Dosen' },
+    { nama: 'Abrianto Parinussa', ids: ['DL009'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Adika Saputra', ids: ['201703105'], unit: 'SDM', jab: 'Kasubag SDM' },
+    { nama: 'Aditia Kurniadi', ids: ['H004'], unit: 'Bagian Umum', jab: 'Pekerja Taman' },
+    { nama: 'Afan Ray Mahardika', ids: ['8963090024', 'DL008'], unit: U_TRPL, jab: 'Dosen' },
+    { nama: 'Agus Sudiyar Tanjung', ids: ['DL0016'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Agus Sunarno', ids: ['201508108'], unit: 'Bagian Umum', jab: 'Maintenance' },
+    { nama: 'Ahdiat Leksi Siregar', ids: ['0418067407', '201107108'], unit: U_TPHP, jab: 'Dosen TPHP' },
+    { nama: 'Ahmad Mahfud', ids: ['0411037505', '200411102'], unit: 'Pimpinan - Wakil Direktur I', jab: 'Wadir I' },
+    { nama: 'Ahmad Rizal', ids: ['202601106'], unit: U_TRPL, jab: 'Dosen TRPL' },
+    { nama: 'Alfa Shinta Nuraini', ids: ['DL0027'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Ali Yunus', ids: ['201703104'], unit: 'Akuntansi dan Keuangan', jab: 'Staf Keuangan' },
+    { nama: 'Alisa Haningdya Putri', ids: ['201511210'], unit: 'Marketing dan Admisi', jab: 'Kabag Promosi & Kehumasan' },
+    { nama: 'Alwi Hafizhan', ids: ['DL0032'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Amanda', ids: ['0426057104', '202307207'], unit: U_TRPL, jab: 'Dosen TRPL' },
+    { nama: 'Anditia Nugrahawati', ids: ['201101201'], unit: 'Bagian Umum', jab: 'Perawat Poliklinik' },
+    { nama: 'Annisa Sartika', ids: ['DL005'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Arahman Ramadhan', ids: ['DL0037'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Arfan Alianto Hutasuhut', ids: ['200709107'], unit: 'Bagian Umum', jab: 'Komandan Sekuriti' },
+    { nama: 'Arianto Dwi Nugroho', ids: ['DL014'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Arif Tirtana', ids: ['DL037'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Aryani Widyaningsih', ids: ['DL001'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Asrori', ids: ['202608114'], unit: 'Laboratorium Dasar', jab: 'Laboran' },
+    { nama: 'Asyhar Sururi Juniawan', ids: ['0423069602', '202401102'], unit: 'Laboratorium Dasar', jab: 'Kalab Fisika, Kimia dan Biologi' },
+    { nama: 'Azhar Basyir Rantawi', ids: ['0431018302', '201101102'], unit: U_TRPL, jab: 'Kaprodi TRPL' },
+    { nama: 'Basuki', ids: ['0419056901', '202409106'], unit: U_ML, jab: 'Kepala Divisi Layanan Pelatihan' },
+    { nama: 'Boedi Oetomo', ids: ['DL0031'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Christophorus Destyohendra B', ids: ['202601104'], unit: 'Bagian Umum', jab: 'Staf Umum' },
+    { nama: 'Dede Suhenda', ids: ['H005'], unit: 'Kebun Percobaan', jab: 'Pekerja Subang' },
+    { nama: 'Dedi Suryanto', ids: ['200811110'], unit: 'Bagian Umum', jab: 'Kabag Umum' },
+    { nama: 'Dedi Susanto', ids: ['201502103'], unit: 'Bagian Umum', jab: 'Supir' },
+    { nama: 'Diand Mardiana', ids: ['DL002'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Dierry Constantinova Dyand', ids: ['201204204'], unit: 'Marketing dan Admisi', jab: 'Kabag Admisi & Beasiswa' },
+    { nama: 'Dimas Pamungkas Mursidi', ids: ['202508105'], unit: 'UPT Komputer', jab: 'Staf IT' },
+    { nama: 'Dini Gustiningsih', ids: ['0419019006', '202401201'], unit: U_BD, jab: 'Sekprodi BD' },
+    { nama: 'Donni Helmi Widodo', ids: ['202603109'], unit: U_ML, jab: 'Dosen MANLOG' },
+    { nama: 'Dr Sat Rahayuwati', ids: ['DL0030'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Drs. Nurbekti Satriyo', ids: ['DL0018'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Dzilal Bahri', ids: ['DL0034'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Ebenezer Muaratama Sibarani', ids: ['0412049502', '202109104'], unit: 'Kebun Percobaan', jab: 'Kepala Kebun Percobaan Subang' },
+    { nama: 'Edyson', ids: ['DL042'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Ega Katriana', ids: ['202510206'], unit: 'PPPM', jab: 'Staf LPPM' },
+    { nama: 'Eka Dwi Kartika', ids: ['202511210'], unit: 'BAA', jab: 'Staf Administrasi Akademik' },
+    { nama: 'Elisabet Susilowati', ids: ['200706203'], unit: 'Kerja Sama', jab: 'Kabag Kerjasama' },
+    { nama: 'Emilia Wulandari', ids: ['202601205'], unit: 'Akuntansi dan Keuangan', jab: 'Staf Akunting' },
+    { nama: 'Erlis Juju Permadanis', ids: ['201505204'], unit: 'Akuntansi dan Keuangan', jab: 'Kasubag Keuangan' },
+    { nama: 'Faizal Shofwan Kusnendi', ids: ['0409069303', '202302102'], unit: U_TPTP, jab: 'Sekprodi TPTP' },
+    { nama: 'Farqan Ahda Putra', ids: ['202608115'], unit: 'Bagian Umum', jab: 'Perawat Poliklinik' },
+    { nama: 'Febrianto Edwin', ids: ['201303103'], unit: 'Kemahasiswaan & Alumni', jab: 'Kabag Kemahasiswaan' },
+    { nama: 'Fransiska Natalia Purba', ids: ['3561774675230203', '202406204'], unit: 'Laboratorium Terapan', jab: 'Kalab Kultur Jaringan & Mikrobiologi' },
+    { nama: 'Gatot Soegianto', ids: ['0407066803', 'DL0020'], unit: U_ML, jab: 'Dosen' },
+    { nama: 'Gugum Gumbira', ids: ['201501102'], unit: 'PPM', jab: 'Wakil Kepala Pusat Penjaminan Mutu' },
+    { nama: 'Habib Raga Pratama', ids: ['202610117'], unit: 'Laboratorium Dasar', jab: 'Staf Laboratorium Listrik, IOT dan SKF' },
+    { nama: 'Halida Adistya Putri', ids: ['0413109201', '202012203'], unit: U_TPTP, jab: 'Kaprodi TPTP' },
+    { nama: 'Halidza Putri Rahayu', ids: ['202303205'], unit: 'Marketing dan Admisi', jab: 'Staf Promosi' },
+    { nama: 'Haratua Simanjuntak', ids: ['DL0028'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Hari Zahra', ids: ['202511211'], unit: 'PPPM', jab: 'Staf Pelatihan Publik/Umum' },
+    { nama: 'Haris Hardiansyah', ids: ['DL007'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Hasanudin Basri', ids: ['H003'], unit: 'Bagian Umum', jab: 'Pekerja Taman' },
+    { nama: 'Hasudungan Hutasoit', ids: ['DL040'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Hendra Saputra', ids: ['0411019401', '201902101'], unit: U_TPHP, jab: 'Dosen' },
+    { nama: 'Herfina Saputri', ids: ['2063772673230333', '201511211'], unit: U_ML, jab: 'Sekprodi MANLOG' },
+    { nama: 'Hermanto', ids: ['DL044'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Hestie Kusuma Wati', ids: ['201508207'], unit: 'Marketing dan Admisi', jab: 'Staf Humas' },
+    { nama: 'Iin Nuraeni', ids: ['201008207'], unit: 'PPM', jab: 'Kepala Pusat Penjaminan Mutu' },
+    { nama: 'Ilham Hasbaini Rosid', ids: ['DL041'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Ilham Nur', ids: ['202310110'], unit: 'Bagian Umum', jab: 'Staf Sarana dan Prasarana' },
+    { nama: 'Ir. Rufinusta Sinuraya', ids: ['0404096804', '200706104'], unit: 'Pimpinan - Wakil Direktur III', jab: 'Wadir III' },
+    { nama: 'Irfan Firmansyah', ids: ['202601108'], unit: U_BD, jab: 'Dosen BD' },
+    { nama: 'Isnainny', ids: ['0421037403', '200802202'], unit: 'SDM', jab: 'Kabag SDM' },
+    { nama: 'Istiqomah', ids: ['202208205'], unit: 'UPT Perpustakaan', jab: 'Kepala UPT Perpustakaan' },
+    { nama: 'Jalaludin Aji Saputro', ids: ['202506104'], unit: 'Kebun Percobaan', jab: 'Kepala Kebun Percobaan Setu' },
+    { nama: 'Jenny Resta Amallya', ids: ['202601202'], unit: 'SDM', jab: 'Staf Rekrutmen & Pelatihan' },
+    { nama: 'Johanes Anie Suyatno', ids: ['DL0019'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Jojon Soesatrijo', ids: ['0401116802', '200805107'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Joko Santoso', ids: ['202209108'], unit: 'PPM', jab: 'Staf Pusat Penjaminan Mutu' },
+    { nama: 'Laksmi Anindyati', ids: ['0406018809', '202312215'], unit: U_TRPL, jab: 'Dosen TRPL' },
+    { nama: 'M. Hudori', ids: ['0426017702', '201204103'], unit: U_ML, jab: 'Kaprodi Management Logistik' },
+    { nama: 'M Maftuchin Sholeh', ids: ['202312113'], unit: 'Laboratorium Dasar', jab: 'Laboran' },
+    { nama: 'M Salabi', ids: ['200402101'], unit: 'Marketing dan Admisi', jab: 'Staf Admisi' },
+    { nama: 'Margono', ids: ['202302103'], unit: 'Bagian Umum', jab: 'Maintenance' },
+    { nama: 'Marja', ids: ['201403102'], unit: 'Bagian Umum', jab: 'Sekuriti' },
+    { nama: 'Marwan Hadidi', ids: ['DL0023'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Mercy Nurhayati', ids: ['200807208'], unit: 'Pembelian & Logistik', jab: 'Kabag Logistik & Pembelian' },
+    { nama: 'Michael Ario Sihombing', ids: ['202512112'], unit: 'Pembelian & Logistik', jab: 'Staf Pembelian & Logistik' },
+    { nama: 'Moch Yomin', ids: ['200709108'], unit: 'Bagian Umum', jab: 'Sekuriti' },
+    { nama: 'Mochammad Zaelani', ids: ['201307107'], unit: 'Bagian Umum', jab: 'Sekuriti' },
+    { nama: 'Muhamad Aditya Purnama', ids: ['0408109501', '202312116'], unit: U_TRPL, jab: 'Sekprodi TRPL' },
+    { nama: 'Muhammad Bagus Ronaldo Hardin', ids: ['202606111'], unit: 'UPT Komputer', jab: 'Staf IT' },
+    { nama: 'Muhammad Hilmi An Naufal', ids: ['202610118'], unit: 'Kebun Percobaan', jab: 'Staf Laboratorium Kebun Setu' },
+    { nama: 'Muhammad Irawan', ids: ['201702102'], unit: 'Akuntansi dan Keuangan', jab: 'Kasubag Akuntansi' },
+    { nama: 'Muhammad Ngaqoid', ids: ['DL0035'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Muhammad Zikry Prayoga', ids: ['202409105'], unit: 'UPT Perpustakaan', jab: 'Staf UPT Perpustakaan' },
+    { nama: 'Muqtasidah', ids: ['0402048003', '200611201'], unit: 'Akuntansi dan Keuangan', jab: 'Kabag Keuangan' },
+    { nama: 'Mutiah Khairani', ids: ['202203202'], unit: 'UPT Komputer', jab: 'Kepala UPT Komputer' },
+    { nama: 'Nanik Ambar Suharyanti', ids: ['0408058703', '202311212'], unit: U_ML, jab: 'Dosen' },
+    { nama: 'Nanik Prihastuti', ids: ['202311212'], unit: 'Kerja Sama', jab: 'Staf Kerjasama' },
+    { nama: 'Nina Zainab', ids: ['DL0029'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Nita Aliyanti', ids: ['202110207'], unit: 'SDM', jab: 'Staf Layanan Administrasi & Dokumentasi SDM' },
+    { nama: 'Nuriyadin', ids: ['202502102'], unit: 'PPPM', jab: 'Staf Pengembangan SDM Sawit, Kakao Dan Kelapa' },
+    { nama: 'Puja Kurniawan', ids: ['202311111'], unit: 'Kemahasiswaan & Alumni', jab: 'Staf Alumni, Penempatan Kerja & Beasiswa' },
+    { nama: 'Rafly Putra Pratama', ids: ['202607113'], unit: 'Marketing dan Admisi', jab: 'Staf Hubungan External' },
+    { nama: 'Rahmat Efendi', ids: ['200802104'], unit: 'Workshop', jab: 'Staf Workshop' },
+    { nama: 'Rahmatu Syifa', ids: ['DL0036'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Raymond', ids: ['202511107'], unit: 'Bagian Umum', jab: 'Supir' },
+    { nama: 'Renaldy Rachman Septian', ids: ['9238776677130193', '202410107'], unit: U_TPTP, jab: 'Dosen' },
+    { nama: 'Rini Puspitasari', ids: ['200707202'], unit: 'BAA', jab: 'Staf Administrasi Akademik' },
+    { nama: 'Risky Febri Arum Pristanti', ids: ['PS001'], unit: 'SDM', jab: 'Psikolog' },
+    { nama: 'Rizal Mustagi', ids: ['H006'], unit: 'Kebun Percobaan', jab: 'Pekerja Subang' },
+    { nama: 'Rusti Rahmawati', ids: ['DL043'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Saman', ids: ['H001'], unit: 'Bagian Umum', jab: 'Pekerja Taman' },
+    { nama: 'Sarah', ids: ['202501201'], unit: 'Kemahasiswaan & Alumni', jab: 'Staf Kemahasiswaan' },
+    { nama: 'Siti Wulandari', ids: ['8995701024'], unit: U_TPTP, jab: 'Dosen' },
+    { nama: 'Stephanus Nugroho Kristono', ids: ['201302101'], unit: 'Pimpinan - Direktur', jab: 'Direktur Politeknik PKS CWE' },
+    { nama: 'Sufiyanti', ids: ['201210206'], unit: 'BAA', jab: 'Kabag Administrasi Akademik' },
+    { nama: 'Sugih Mahera', ids: ['0428109203', '202402203'], unit: U_BD, jab: 'Kepala Divisi Layanan Produk Pertanian/Perkebunan' },
+    { nama: 'Sumanto', ids: ['DL003'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Susilowati', ids: ['202511208'], unit: 'Marketing dan Admisi', jab: 'Staf Unit BPDP' },
+    { nama: 'Syahono', ids: ['8982780023', 'DL010'], unit: U_TRPL, jab: 'Dosen' },
+    { nama: 'Sylvia Madusari', ids: ['0420087403', '201108210'], unit: U_BD, jab: 'Kaprodi BD' },
+    { nama: 'Toan Bin Rohman', ids: ['200709109'], unit: 'Bagian Umum', jab: 'Sekuriti' },
+    { nama: 'Tusin Suherman', ids: ['202607112'], unit: 'Bagian Umum', jab: 'Maintenance' },
+    { nama: 'Undang', ids: ['DL038'], unit: U_BD, jab: 'Dosen' },
+    { nama: 'Vivi Diana Harisky', ids: ['202601203'], unit: 'U_TPHP', jab: 'Sekertaris Prodi TPHP' },
+    { nama: 'Wahyu Nurul Komariah', ids: ['202601201'], unit: 'SDM', jab: 'Staf Evaluasi Kinerja & Hub Kekaryawanan' },
+    { nama: 'Wardah Agus Setiyani', ids: ['201511212'], unit: 'Sekretaris Direksi', jab: 'Kepala Divisi Layanan Pengembangan SDM Sawit, Kakao' },
+    { nama: 'Warsita', ids: ['200709106'], unit: 'Bagian Umum', jab: 'Sekuriti' },
+    { nama: 'Wawan Setiawan', ids: ['201310109'], unit: 'Bagian Umum', jab: 'Sekuriti' },
+    { nama: 'Widi Gilang Rizki', ids: ['202610116'], unit: U_TPTP, jab: 'Dosen' },
+    { nama: 'Yakobus Wisnu Subroto', ids: ['201410106'], unit: 'Bagian Umum', jab: 'Kasubag Maintenance' },
+    { nama: 'YB Rodjimin', ids: ['201010110'], unit: 'Pimpinan - Wakil Direktur II', jab: 'Wadir II' },
+    { nama: 'Yudi Dermawan', ids: ['0419077103', '201103104'], unit: U_TPHP, jab: 'Kaprodi Teknologi Pengolahan' },
+    { nama: 'Yuliyanto', ids: ['0409077504', '200504101'], unit: 'Jurusan', jab: 'Ketua Jurusan' },
+    { nama: 'Zena Setiyani', ids: ['202511209'], unit: 'PPM', jab: 'Staf Pusat Penjaminan Mutu' }
+  ];
+
+  const MAP_PRODI_NIM = {
+    '11': U_BD,
+    '12': U_TPHP,
+    '13': U_ML,
+    '14': U_TPHP,
+    '15': U_TRPL
+  };
+
+  const POLA_NGASAL = [
+    '1234', '12345', '123456', '1234567', '12345678', '123456789', '1234567890',
+    '1223455', '0000', '1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999',
+    '98765432', '987654321', '0987654321', '11223344', '00000000', '123123123'
+  ];
+
+  const normText = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const normId = (v) => String(v || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+
+  const namaEl = document.getElementById('nama');
+  const nidEl = document.getElementById('nid');
+  const unitEl = document.getElementById('unit');
+  const jabEl = document.getElementById('jab');
+  const formEl = document.getElementById('f');
+  const errEl = document.getElementById('err');
+
+  function tampilErr(msg) {
+    if (!errEl) return;
+    if (!msg) {
+      errEl.hidden = true;
+      errEl.textContent = '';
+      return;
+    }
+    errEl.hidden = false;
+    errEl.textContent = msg;
+  }
+
+  function setUnitValue(targetUnit) {
+    if (!unitEl || !targetUnit) return;
+    const opt = [...unitEl.options].find(o => o.value === targetUnit || o.textContent.trim() === targetUnit);
+    if (opt && unitEl.value !== opt.value) {
+      unitEl.value = opt.value;
+      unitEl.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
+  function cariPegawaiById(rawId) {
+    const iKey = normId(rawId);
+    if (!iKey) return null;
+    return DATA_PEGAWAI.find(p => p.ids.some(id => normId(id) === iKey)) || null;
+  }
+
+  function ekstrakKodeTengah(rawId) {
+    const digits = String(rawId || '').replace(/\D+/g, '');
+    if (digits.length >= 6) {
+      const kode6 = digits.slice(4, 6);
+      if (MAP_PRODI_NIM[kode6]) return kode6;
+    }
+    return '';
+  }
+
+  function adalahNomorNgacau(rawId) {
+    const key = normId(rawId);
+    const digits = String(rawId || '').replace(/\D+/g, '');
+    if (!key) return true;
+    if (POLA_NGASAL.includes(key) || POLA_NGASAL.includes(digits)) return true;
+    if (/^(.)\1{4,}$/.test(key)) return true;
+    if (/^(test|dummy|admin|sample|abc|xxx|nim|nip|nidn)/i.test(key)) return true;
+
+    if (digits.length >= 6) {
+      let naik = 0, turun = 0, sama = 0;
+      for (let i = 1; i < digits.length; i++) {
+        const diff = Number(digits[i]) - Number(digits[i - 1]);
+        if (diff === 1) naik++;
+        else if (diff === -1) turun++;
+        else if (diff === 0) sama++;
+      }
+      if (naik >= digits.length - 2 || turun >= digits.length - 2) return true;
+      if (sama >= Math.ceil(digits.length / 2)) return true;
+    }
+    return false;
+  }
+
+  function validasiIdentitasKampus(rawNama, rawId, rawJab, rawUnit) {
+    const key = normId(rawId);
+    const digits = String(rawId || '').replace(/\D+/g, '');
+
+    if (key.length < 5) {
+      return 'NIDN / NIP / NIM terlalu pendek atau tidak valid.';
+    }
+    if (adalahNomorNgacau(rawId)) {
+      return 'NIDN / NIP / NIM terdeteksi tidak valid/asal (contoh: 1223455 / 12345678). Gunakan nomor resmi kampus.';
+    }
+
+    const pegawai = cariPegawaiById(rawId);
+    if (pegawai) {
+      const namaInput = normText(rawNama);
+      const namaResmi = normText(pegawai.nama);
+      if (namaInput && namaInput !== namaResmi && !namaResmi.includes(namaInput) && !namaInput.includes(namaResmi)) {
+        return `ID ${rawId} terdaftar atas nama ${pegawai.nama}. Periksa kembali nama lengkap Anda.`;
+      }
+      return '';
+    }
+
+    const jabLower = normText(rawJab);
+    if (/dosen|pegawai|staf|tendik|kabag|kaprodi|direktur|wadir|sekuriti|laboran/.test(jabLower)) {
+      return 'NIDN / NIP / ID pegawai tidak ditemukan dalam data resmi kampus.';
+    }
+    if (!/^\d{6,12}$/.test(digits) || digits !== key) {
+      return 'Format NIM mahasiswa harus 6–12 digit angka resmi (tidak boleh asal seperti 1223455 atau 12345678).';
+    }
+    const kodeProdi = ekstrakKodeTengah(rawId);
+    if (!kodeProdi || !MAP_PRODI_NIM[kodeProdi]) {
+      return 'Kode prodi pada NIM tidak dikenali. Pastikan NIM sesuai dengan program studi di Poltek CWE.';
+    }
+    if (rawUnit && MAP_PRODI_NIM[kodeProdi] !== rawUnit) {
+      return `Unit/Prodi tidak sesuai dengan kode NIM (${MAP_PRODI_NIM[kodeProdi]}).`;
+    }
+    return '';
+  }
+
+  function sinkronOtomatis() {
+    if (!nidEl || !unitEl) return;
+    const rawId = nidEl.value.trim();
+    const pegawai = cariPegawaiById(rawId);
+
+    if (pegawai) {
+      setUnitValue(pegawai.unit);
+      if (jabEl && (!jabEl.value.trim() || jabEl.dataset.autoJab === '1')) {
+        jabEl.value = pegawai.jab;
+        jabEl.dataset.autoJab = '1';
+      }
+      return;
+    }
+
+    if (!rawId) {
+      setUnitValue(U_BD);
+      return;
+    }
+
+    const kodeTengah = ekstrakKodeTengah(rawId);
+    if (kodeTengah && MAP_PRODI_NIM[kodeTengah]) {
+      setUnitValue(MAP_PRODI_NIM[kodeTengah]);
+      if (jabEl && (!jabEl.value.trim() || jabEl.dataset.autoJab === '1')) {
+        jabEl.value = 'Mahasiswa';
+        jabEl.dataset.autoJab = '1';
+      }
+    }
+  }
+
+  function cekLiveId(finalCheck = false) {
+    if (!nidEl) return;
+    const rawId = nidEl.value.trim();
+    if (!rawId) {
+      tampilErr('');
+      return;
+    }
+    if (adalahNomorNgacau(rawId)) {
+      tampilErr('NIDN / NIP / NIM terdeteksi asal/tidak valid.');
+      return;
+    }
+    const pegawai = cariPegawaiById(rawId);
+    const digits = rawId.replace(/\D+/g, '');
+    const key = normId(rawId);
+    const kodeTengah = ekstrakKodeTengah(rawId);
+
+    // Saat masih mengetik (<= 6 digit), jangan tampilkan error jika kode tengah 11-15 valid
+    if (!finalCheck && !pegawai && digits.length <= 6 && kodeTengah) {
+      tampilErr('');
+      return;
+    }
+
+    if (!pegawai && (!/^\d{6,12}$/.test(digits) || digits !== key || !kodeTengah)) {
+      tampilErr('ID tidak terdaftar sebagai pegawai dan bukan format NIM mahasiswa resmi.');
+      return;
+    }
+    tampilErr('');
+  }
+
+  if (namaEl) namaEl.addEventListener('input', sinkronOtomatis);
+  if (jabEl) jabEl.addEventListener('input', () => { delete jabEl.dataset.autoJab; });
+  if (nidEl) {
+    nidEl.addEventListener('input', () => { sinkronOtomatis(); cekLiveId(false); });
+    nidEl.addEventListener('change', () => { sinkronOtomatis(); cekLiveId(true); });
+    nidEl.addEventListener('blur', () => cekLiveId(true));
+  }
+  sinkronOtomatis();
+
+  if (formEl) {
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nama = document.getElementById('nama').value.trim();
+      const nid = document.getElementById('nid').value.trim();
+      const unit = document.getElementById('unit').value.trim();
+      const jab = document.getElementById('jab').value.trim();
+      const p = document.getElementById('p').value;
+      const p2 = document.getElementById('p2').value;
+
+      if (p !== p2) {
+        tampilErr('Kata sandi tidak sama.');
+        return;
+      }
+
+      const pesanId = validasiIdentitasKampus(nama, nid, jab, unit);
+      if (pesanId) {
+        tampilErr(pesanId);
+        nidEl.focus();
+        return;
+      }
+
+      if (typeof Auth === 'undefined' || typeof ROLE_PAGE === 'undefined') {
+        tampilErr('Modul autentikasi belum termuat.');
+        return;
+      }
+
+      const u = document.getElementById('u').value.trim();
+      const m = Auth.register({
+        u,
+        p,
+        nama,
+        nid,
+        hp: document.getElementById('hp').value.trim(),
+        unit,
+        jab,
+        email: document.getElementById('email').value.trim()
+      });
+      if (m) {
+        tampilErr(m);
+        return;
+      }
+      tampilErr('');
+      Auth.auto(u, p);
+      location.href = ROLE_PAGE.pemohon;
+    });
+  }
+})();
 </script></body></html>
